@@ -1,64 +1,211 @@
-# TicketNest — Event Ticket Booking System
+# 🎟️ TicketNest — Event Ticket Booking System
 
-Full-stack TDD kata: a REST API (Node.js + TypeScript + Express + SQLite) and a React + Tailwind single-page app for browsing events, booking tickets and managing events as an admin.
+A full-stack event ticket booking platform built using **React, TypeScript, Node.js, Express, and SQLite**. Users can explore upcoming events, book tickets, and manage their bookings. Admins can create and manage events through a dedicated dashboard.
 
-## Features
-- Register / login with JWT; protected endpoints; admin-only event management
-- Events: create, update, delete, list upcoming, search (name, venue, category, date range, price range), add seats
-- Bookings: choose ticket count, total price locked at booking time, cancel (owner only, before the event starts, never twice)
-- Business rules enforced in the service layer and covered by tests: unique event code, whole-number ticket count within available seats, no booking of past events, seats returned on cancel
-- Responsive UI: "Book" button disabled when sold out / started, "Cancel" shown only when allowed, admin forms for add/edit/delete/add-seats
+## 🚀 Features
 
-## Tech
-| Layer | Choice |
+### User Features
+- User registration and login with JWT authentication.
+- Browse upcoming events.
+- Search and filter events.
+- Book tickets and view booking details.
+- Cancel eligible bookings.
+- View personal booking history.
+
+### Admin Features
+- Dedicated admin dashboard.
+- Create, update, and delete events.
+- Add seats to existing events.
+- Manage event information.
+
+### Backend Features
+- REST API built with Express and TypeScript.
+- JWT-based authentication and protected routes.
+- Role-based admin authorization.
+- SQLite database integration.
+- Transaction-based booking and cancellation.
+- Input validation and business-rule enforcement.
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
 |---|---|
-| API | Express + TypeScript, better-sqlite3 (file-based SQLite), bcryptjs, jsonwebtoken |
-| Tests | Jest + Supertest (each test suite runs against a fresh on-disk SQLite file) |
-| Frontend | React 18, Vite, TypeScript, Tailwind CSS, React Router |
+| Frontend | React 18, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| Backend | Node.js, Express, TypeScript |
+| Database | SQLite, better-sqlite3 |
+| Authentication | JWT, bcryptjs |
+| Testing | Jest, Supertest |
+| Version Control | Git, GitHub |
 
-Design notes: routes are thin; `AuthService`, `EventService`, `BookingService` hold the rules (single responsibility); `createApp({db, jwtSecret, adminEmails})` injects dependencies, which keeps tests isolated. Booking and cancelling run inside DB transactions so seats can never go out of sync.
+## 📸 Screenshots
 
-## Run locally
-**Backend**
+### Upcoming Events
+![Upcoming Events](./screenshots/events.png)
+
+### Admin Dashboard
+![Admin Dashboard](./screenshots/admin.png)
+
+### My Bookings
+![My Bookings](./screenshots/bookings.png)
+
+## 📂 Project Structure
+
+```text
+TicketNest-Event-Booking/
+├── backend/
+│   ├── src/
+│   ├── tests/
+│   ├── package.json
+│   └── tsconfig.json
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.ts
+├── screenshots/
+├── README.md
+├── TEST_REPORT.txt
+└── .gitignore
+```
+
+## ⚙️ Installation & Setup
+
+### Prerequisites
+- Node.js (22 recommended)
+- npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Nishuchhikara/TicketNest-Event-Booking.git
+cd TicketNest-Event-Booking
+```
+
+### 2. Backend Setup
+
 ```bash
 cd backend
 npm install
-ADMIN_EMAILS=admin@example.com npm run dev    # http://localhost:4000
-npm run seed                                  # optional demo events
 ```
-Env vars: `PORT` (4000), `DB_FILE` (tickets.db), `JWT_SECRET`, `ADMIN_EMAILS` (comma separated; users registering with these emails become admins).
 
-**Frontend**
+For Windows PowerShell:
+
+```powershell
+$env:ADMIN_EMAILS="admin@example.com"
+npm run dev
+```
+
+For macOS/Linux:
+
+```bash
+ADMIN_EMAILS=admin@example.com npm run dev
+```
+
+Backend runs at `http://localhost:4000`.
+
+Optional demo data:
+
+```bash
+npm run seed
+```
+
+### 3. Frontend Setup
+
+Open a new terminal:
+
 ```bash
 cd frontend
 npm install
-cp .env.example .env     # VITE_API_URL=http://localhost:4000
-npm run dev              # http://localhost:5173
 ```
-To try admin features, register with `admin@example.com` (or whatever you set in `ADMIN_EMAILS`).
 
-## API
-| Method | Path | Access |
-|---|---|---|
-| POST | /api/auth/register, /api/auth/login | public |
-| GET | /api/events, /api/events/search | logged in |
-| POST / PUT / DELETE | /api/events, /api/events/:id | admin |
-| POST | /api/events/:id/add-seats `{seats}` | admin |
-| POST | /api/events/:id/book `{tickets}` | logged in |
-| GET | /api/bookings/me | logged in |
-| POST | /api/bookings/:id/cancel | booking owner |
+Copy the example environment file:
 
-Search query params: `name, venue, category, from, to, minPrice, maxPrice`.
+Windows PowerShell:
 
-## Tests
+```powershell
+Copy-Item .env.example .env
+```
+
+macOS/Linux:
+
 ```bash
-cd backend && npm test            # run
-cd backend && npm run test:coverage
+cp .env.example .env
 ```
-Latest result: 3 suites, 37 tests passed; ~96% statement coverage. Full output: [TEST_REPORT.txt](./TEST_REPORT.txt).
 
-## Screenshots
-_Add your screenshots here (login, events, booking modal, my bookings, admin)._
+Set `VITE_API_URL` in the `.env` file:
 
-## My AI Usage
-_Write this section yourself, truthfully, before submitting. Cover: (1) which AI tools you used, (2) how you used them (e.g. scaffolding, generating tests, debugging), (3) your reflection on how AI changed your workflow._
+```env
+VITE_API_URL=http://localhost:4000
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Frontend runs at `http://localhost:5173`.
+
+**Admin access:** Register using an email included in the backend's `ADMIN_EMAILS` environment variable.
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/events` | Authenticated |
+| GET | `/api/events/search` | Authenticated |
+| POST | `/api/events` | Admin |
+| PUT | `/api/events/:id` | Admin |
+| DELETE | `/api/events/:id` | Admin |
+| POST | `/api/events/:id/add-seats` | Admin |
+| POST | `/api/events/:id/book` | Authenticated |
+| GET | `/api/bookings/me` | Authenticated |
+| POST | `/api/bookings/:id/cancel` | Booking owner |
+
+Search filters include name, venue, category, date range, and price range.
+
+## 🧪 Testing
+
+The backend uses Jest and Supertest.
+
+Run tests:
+
+```bash
+cd backend
+npm test
+```
+
+Run coverage:
+
+```bash
+npm run test:coverage
+```
+
+**Reported test results:** 3 test suites and 37 passing tests, with approximately 96% statement coverage.
+
+See [TEST_REPORT.txt](./TEST_REPORT.txt) for the test report.
+
+## 🤖 My AI Usage
+
+I used ChatGPT as a learning and development assistant during this project.
+
+- Used it for step-by-step guidance while setting up the development environment.
+- Took help understanding errors and troubleshooting the local setup.
+- Used guidance for Git, GitHub, and project documentation.
+- Used it to understand the workflow and improve my ability to work independently.
+
+**My reflection:** AI assistance helped me troubleshoot issues faster and understand the development workflow. I still need to understand the implementation, test the features, and be able to explain the code independently.
+
+## 👨‍💻 Author
+
+**Nishu Chhikara**
+
+GitHub: [Nishuchhikara](https://github.com/Nishuchhikara)
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository.
