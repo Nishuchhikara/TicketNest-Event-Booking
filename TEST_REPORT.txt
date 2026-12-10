@@ -1,0 +1,24 @@
+PASS tests/events.test.ts
+PASS tests/bookings.test.ts
+PASS tests/auth.test.ts
+--------------------|---------|----------|---------|---------|-------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------|---------|----------|---------|---------|-------------------
+All files           |    96.2 |    84.21 |     100 |   97.77 |                   
+ src                |   92.85 |       80 |     100 |   95.12 |                   
+  app.ts            |     100 |        0 |     100 |     100 | 12                
+  db.ts             |     100 |      100 |     100 |     100 |                   
+  errors.ts         |     100 |      100 |     100 |     100 |                   
+  middleware.ts     |   82.14 |       80 |     100 |   81.25 | 20-22             
+  validation.ts     |   91.42 |    83.33 |     100 |   96.15 | 38                
+ src/services       |    99.2 |     87.8 |     100 |     100 |                   
+  authService.ts    |     100 |    88.88 |     100 |     100 | 26                
+  bookingService.ts |     100 |      100 |     100 |     100 |                   
+  eventService.ts   |   98.33 |       84 |     100 |     100 | 58-59,61,99       
+--------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 3 passed, 3 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        4.245 s, estimated 9 s
+Ran all test suites.
