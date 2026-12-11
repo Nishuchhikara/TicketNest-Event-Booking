@@ -183,6 +183,19 @@ npm run test:coverage
 
 See [TEST_REPORT.txt](./TEST_REPORT.txt) for the test report.
 
+## 🤖 My AI Usage
+
+I used **ChatGPT** as a learning and development assistant while working on this project.
+
+- Used it for step-by-step guidance with project setup and troubleshooting.
+- Asked for explanations of the backend flow, authentication, booking logic, and automated tests.
+- Used assistance to review and improve project documentation.
+- Used it to understand Git and GitHub workflows.
+
+**My reflection:** AI assistance helped me learn unfamiliar tools and investigate issues more efficiently. I am responsible for reviewing the project, running the tests, and understanding the code. I should be able to explain the implementation and verify its behaviour independently.
+
+For a record of the AI-assisted work documented in this repository, see the [prompts folder](./prompts/README.md). This folder is a concise record, not an unedited export of every conversation.
+
 ## 👨‍💻 Author
 
 **Nishu Chhikara**
