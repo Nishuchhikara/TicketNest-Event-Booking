@@ -5,6 +5,7 @@ A full-stack event ticket booking platform built using **React, TypeScript, Node
 ## 🚀 Features
 
 ### User Features
+
 - User registration and login with JWT authentication.
 - Browse upcoming events.
 - Search and filter events.
@@ -13,12 +14,14 @@ A full-stack event ticket booking platform built using **React, TypeScript, Node
 - View personal booking history.
 
 ### Admin Features
+
 - Dedicated admin dashboard.
 - Create, update, and delete events.
 - Add seats to existing events.
 - Manage event information.
 
 ### Backend Features
+
 - REST API built with Express and TypeScript.
 - JWT-based authentication and protected routes.
 - Role-based admin authorization.
@@ -28,30 +31,32 @@ A full-stack event ticket booking platform built using **React, TypeScript, Node
 
 ## 🛠️ Tech Stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React 18, TypeScript, Vite |
-| Styling | Tailwind CSS |
-| Routing | React Router |
-| Backend | Node.js, Express, TypeScript |
-| Database | SQLite, better-sqlite3 |
-| Authentication | JWT, bcryptjs |
-| Testing | Jest, Supertest |
-| Version Control | Git, GitHub |
+| Layer           | Technologies                 |
+| --------------- | ---------------------------- |
+| Frontend        | React 18, TypeScript, Vite   |
+| Styling         | Tailwind CSS                 |
+| Routing         | React Router                 |
+| Backend         | Node.js, Express, TypeScript |
+| Database        | SQLite, better-sqlite3       |
+| Authentication  | JWT, bcryptjs                |
+| Testing         | Jest, Supertest              |
+| Version Control | Git, GitHub                  |
 
 ## 📸 Screenshots
 
 ### Upcoming Events
+
 ![Upcoming Events](./screenshots/events.png)
 
 ### Admin Dashboard
+
 ![Admin Dashboard](./screenshots/admin.png)
 
 ### My Bookings
+
 ![My Bookings](./screenshots/bookings.png)
 
 ## 📂 Project Structure
-
 ```text
 TicketNest-Event-Booking/
 ├── backend/
@@ -72,33 +77,30 @@ TicketNest-Event-Booking/
 ## ⚙️ Installation & Setup
 
 ### Prerequisites
+
 - Node.js (22 recommended)
 - npm
 - Git
 
 ### 1. Clone the Repository
-
 ```bash
 git clone https://github.com/Nishuchhikara/TicketNest-Event-Booking.git
 cd TicketNest-Event-Booking
 ```
 
 ### 2. Backend Setup
-
 ```bash
 cd backend
 npm install
 ```
 
 For Windows PowerShell:
-
 ```powershell
 $env:ADMIN_EMAILS="admin@example.com"
 npm run dev
 ```
 
 For macOS/Linux:
-
 ```bash
 ADMIN_EMAILS=admin@example.com npm run dev
 ```
@@ -106,7 +108,6 @@ ADMIN_EMAILS=admin@example.com npm run dev
 Backend runs at `http://localhost:4000`.
 
 Optional demo data:
-
 ```bash
 npm run seed
 ```
@@ -114,7 +115,6 @@ npm run seed
 ### 3. Frontend Setup
 
 Open a new terminal:
-
 ```bash
 cd frontend
 npm install
@@ -123,25 +123,21 @@ npm install
 Copy the example environment file:
 
 Windows PowerShell:
-
 ```powershell
 Copy-Item .env.example .env
 ```
 
 macOS/Linux:
-
 ```bash
 cp .env.example .env
 ```
 
 Set `VITE_API_URL` in the `.env` file:
-
 ```env
 VITE_API_URL=http://localhost:4000
 ```
 
 Start the frontend:
-
 ```bash
 npm run dev
 ```
@@ -152,19 +148,19 @@ Frontend runs at `http://localhost:5173`.
 
 ## 🔗 API Endpoints
 
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | `/api/auth/register` | Public |
-| POST | `/api/auth/login` | Public |
-| GET | `/api/events` | Authenticated |
-| GET | `/api/events/search` | Authenticated |
-| POST | `/api/events` | Admin |
-| PUT | `/api/events/:id` | Admin |
-| DELETE | `/api/events/:id` | Admin |
-| POST | `/api/events/:id/add-seats` | Admin |
-| POST | `/api/events/:id/book` | Authenticated |
-| GET | `/api/bookings/me` | Authenticated |
-| POST | `/api/bookings/:id/cancel` | Booking owner |
+| Method | Endpoint                    | Access        |
+| ------ | --------------------------- | ------------- |
+| POST   | `/api/auth/register`        | Public        |
+| POST   | `/api/auth/login`           | Public        |
+| GET    | `/api/events`               | Authenticated |
+| GET    | `/api/events/search`        | Authenticated |
+| POST   | `/api/events`               | Admin         |
+| PUT    | `/api/events/:id`           | Admin         |
+| DELETE | `/api/events/:id`           | Admin         |
+| POST   | `/api/events/:id/add-seats` | Admin         |
+| POST   | `/api/events/:id/book`      | Authenticated |
+| GET    | `/api/bookings/me`          | Authenticated |
+| POST   | `/api/bookings/:id/cancel`  | Booking owner |
 
 Search filters include name, venue, category, date range, and price range.
 
@@ -173,14 +169,12 @@ Search filters include name, venue, category, date range, and price range.
 The backend uses Jest and Supertest.
 
 Run tests:
-
 ```bash
 cd backend
 npm test
 ```
 
 Run coverage:
-
 ```bash
 npm run test:coverage
 ```
@@ -188,17 +182,6 @@ npm run test:coverage
 **Reported test results:** 3 test suites and 37 passing tests, with approximately 96% statement coverage.
 
 See [TEST_REPORT.txt](./TEST_REPORT.txt) for the test report.
-
-## 🤖 My AI Usage
-
-I used ChatGPT as a learning and development assistant during this project.
-
-- Used it for step-by-step guidance while setting up the development environment.
-- Took help understanding errors and troubleshooting the local setup.
-- Used guidance for Git, GitHub, and project documentation.
-- Used it to understand the workflow and improve my ability to work independently.
-
-**My reflection:** AI assistance helped me troubleshoot issues faster and understand the development workflow. I still need to understand the implementation, test the features, and be able to explain the code independently.
 
 ## 👨‍💻 Author
 
