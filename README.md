@@ -2,61 +2,26 @@
 
 A full-stack event ticket booking platform built using **React, TypeScript, Node.js, Express, and SQLite**. Users can explore upcoming events, book tickets, and manage their bookings. Admins can create and manage events through a dedicated dashboard.
 
-## 🚀 Features
-
-### User Features
+## Features
 
 - User registration and login with JWT authentication.
-- Browse upcoming events.
-- Search and filter events.
-- Book tickets and view booking details.
-- Cancel eligible bookings.
-- View personal booking history.
+- Browse, search, and filter upcoming events.
+- Book tickets, view booking history, and cancel eligible bookings.
+- Admin dashboard to create, update, delete events, and add seats.
+- Express/TypeScript REST API with SQLite persistence and protected routes.
 
-### Admin Features
+## Tech Stack
 
-- Dedicated admin dashboard.
-- Create, update, and delete events.
-- Add seats to existing events.
-- Manage event information.
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, React Router |
+| Backend | Node.js, Express, TypeScript |
+| Database | SQLite, better-sqlite3 |
+| Authentication | JWT, bcryptjs |
+| Testing | Jest, Supertest |
 
-### Backend Features
+## Project Structure
 
-- REST API built with Express and TypeScript.
-- JWT-based authentication and protected routes.
-- Role-based admin authorization.
-- SQLite database integration.
-- Transaction-based booking and cancellation.
-- Input validation and business-rule enforcement.
-
-## 🛠️ Tech Stack
-
-| Layer           | Technologies                 |
-| --------------- | ---------------------------- |
-| Frontend        | React 18, TypeScript, Vite   |
-| Styling         | Tailwind CSS                 |
-| Routing         | React Router                 |
-| Backend         | Node.js, Express, TypeScript |
-| Database        | SQLite, better-sqlite3       |
-| Authentication  | JWT, bcryptjs                |
-| Testing         | Jest, Supertest              |
-| Version Control | Git, GitHub                  |
-
-## 📸 Screenshots
-
-### Upcoming Events
-
-![Upcoming Events](./screenshots/events.png)
-
-### Admin Dashboard
-
-![Admin Dashboard](./screenshots/admin.png)
-
-### My Bookings
-
-![My Bookings](./screenshots/bookings.png)
-
-## 📂 Project Structure
 ```text
 TicketNest-Event-Booking/
 ├── backend/
@@ -68,53 +33,54 @@ TicketNest-Event-Booking/
 │   ├── src/
 │   ├── package.json
 │   └── vite.config.ts
-├── screenshots/
+├── prompts/
 ├── README.md
 ├── TEST_REPORT.txt
 └── .gitignore
 ```
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
-
 - Node.js (22 recommended)
 - npm
 - Git
 
-### 1. Clone the Repository
+### 1. Clone the repository
+
 ```bash
 git clone https://github.com/Nishuchhikara/TicketNest-Event-Booking.git
 cd TicketNest-Event-Booking
 ```
 
-### 2. Backend Setup
+### 2. Backend
+
 ```bash
 cd backend
 npm install
 ```
 
-For Windows PowerShell:
+Windows PowerShell:
 ```powershell
 $env:ADMIN_EMAILS="admin@example.com"
 npm run dev
 ```
 
-For macOS/Linux:
+macOS/Linux:
 ```bash
 ADMIN_EMAILS=admin@example.com npm run dev
 ```
 
-Backend runs at `http://localhost:4000`.
+Backend default URL: `http://localhost:4000`.
 
 Optional demo data:
 ```bash
 npm run seed
 ```
 
-### 3. Frontend Setup
+### 3. Frontend
 
-Open a new terminal:
+Open another terminal:
 ```bash
 cd frontend
 npm install
@@ -132,7 +98,7 @@ macOS/Linux:
 cp .env.example .env
 ```
 
-Set `VITE_API_URL` in the `.env` file:
+Set the API URL in `.env`:
 ```env
 VITE_API_URL=http://localhost:4000
 ```
@@ -142,29 +108,29 @@ Start the frontend:
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173`.
+Frontend default URL: `http://localhost:5173`.
 
 **Admin access:** Register using an email included in the backend's `ADMIN_EMAILS` environment variable.
 
-## 🔗 API Endpoints
+## API Endpoints
 
-| Method | Endpoint                    | Access        |
-| ------ | --------------------------- | ------------- |
-| POST   | `/api/auth/register`        | Public        |
-| POST   | `/api/auth/login`           | Public        |
-| GET    | `/api/events`               | Authenticated |
-| GET    | `/api/events/search`        | Authenticated |
-| POST   | `/api/events`               | Admin         |
-| PUT    | `/api/events/:id`           | Admin         |
-| DELETE | `/api/events/:id`           | Admin         |
-| POST   | `/api/events/:id/add-seats` | Admin         |
-| POST   | `/api/events/:id/book`      | Authenticated |
-| GET    | `/api/bookings/me`          | Authenticated |
-| POST   | `/api/bookings/:id/cancel`  | Booking owner |
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/events` | Authenticated |
+| GET | `/api/events/search` | Authenticated |
+| POST | `/api/events` | Admin |
+| PUT | `/api/events/:id` | Admin |
+| DELETE | `/api/events/:id` | Admin |
+| POST | `/api/events/:id/add-seats` | Admin |
+| POST | `/api/events/:id/book` | Authenticated |
+| GET | `/api/bookings/me` | Authenticated |
+| POST | `/api/bookings/:id/cancel` | Booking owner |
 
 Search filters include name, venue, category, date range, and price range.
 
-## 🧪 Testing
+## Testing
 
 The backend uses Jest and Supertest.
 
@@ -179,29 +145,21 @@ Run coverage:
 npm run test:coverage
 ```
 
-**Reported test results:** 3 test suites and 37 passing tests, with approximately 96% statement coverage.
+**Verification status:** The repository previously contained a report claiming 37 passing tests and approximately 96% statement coverage. Those figures have not been independently rerun and verified during this documentation correction. Treat `TEST_REPORT.txt` as a previously recorded report, not a fresh test run. Run the commands above before relying on the results.
 
-See [TEST_REPORT.txt](./TEST_REPORT.txt) for the test report.
+## My AI Usage
 
-## 🤖 My AI Usage
+ChatGPT was used in the work recorded for this repository to help review and correct documentation, inspect repository requirements, and explain Git/GitHub workflow and submission evidence. This commit was prepared with ChatGPT assistance and is identified by its commit co-author trailer.
 
-I used **ChatGPT** as a learning and development assistant while working on this project.
+The original implementation's complete AI-tool provenance and original conversation exports are not available in the records currently present in this repository. This README does not guess which tool generated particular source files. If original records for another AI tool were used to create or test the application, add that tool and its unedited conversation export or share link here before submission.
 
-- Used it for step-by-step guidance with project setup and troubleshooting.
-- Asked for explanations of the backend flow, authentication, booking logic, and automated tests.
-- Used assistance to review and improve project documentation.
-- Used it to understand Git and GitHub workflows.
+The files in `prompts/` are explicitly summaries/status notes, **not full chat exports**. They do not satisfy an assessment requirement for complete original AI conversation histories.
 
-**My reflection:** AI assistance helped me learn unfamiliar tools and investigate issues more efficiently. I am responsible for reviewing the project, running the tests, and understanding the code. I should be able to explain the implementation and verify its behaviour independently.
+## TDD / Commit History
 
-For a record of the AI-assisted work documented in this repository, see the [prompts folder](./prompts/README.md). This folder is a concise record, not an unedited export of every conversation.
+The existing repository history does not demonstrate a genuine Red-Green-Refactor sequence. No historical TDD stages are claimed or reconstructed here. See [the TDD status record](./prompts/tdd-practice-log.md). A new test-first sequence can be recorded only as it is actually performed, with real failing and passing test output and corresponding commits.
 
-## 👨‍💻 Author
+## Author
 
-**Nishu Chhikara**
-
+**Nishu Chhikara**  
 GitHub: [Nishuchhikara](https://github.com/Nishuchhikara)
-
----
-
-⭐ If you find this project useful, feel free to explore the repository.

@@ -1,23 +1,20 @@
-# TicketNest — AI assistance log
+# TicketNest — ChatGPT assistance record
 
-## Tool used
+## What this file is
 
-ChatGPT.
+This is a concise summary, not a verbatim export or public share link to a complete conversation.
 
-## Assistance recorded
+## Assistance that can be identified
 
-- Step-by-step explanations for project setup and troubleshooting.
-- Help understanding the backend architecture, including authentication, booking, cancellation, and seat availability.
-- Guidance on tests and how to reason about expected API behaviour.
-- Help reviewing and improving the README and repository documentation.
-- Explanations of Git and GitHub workflows.
+- Reviewing the assessment requirements and checking the repository's submission evidence.
+- Reviewing and correcting project documentation.
+- Explaining Git/GitHub workflow and the distinction between a repository commit, an exported ZIP, and a pushed change.
+- Identifying missing evidence for original AI chat histories and historical Red-Green-Refactor commits.
 
-## How the work should be verified
+## Provenance limitation
 
-- Run the backend test suite locally with `cd backend` followed by `npm test`.
-- Run the TypeScript build with `npm run build`.
-- Review the implementation and be prepared to explain the booking transaction, JWT authentication, authorization, and seat updates.
+This record does not establish which AI tool generated the original application source code or tests. The original implementation conversations are not included in the material currently available here. Do not attribute source files to a specific AI tool without checking the original conversation history.
 
-## Limitations of this record
+## Verification still required
 
-This is a concise record of assistance known for the project, not a verbatim export of every prompt or conversation. It does not claim that the original implementation was developed using a fully recorded Red-Green-Refactor sequence.
+Run the backend tests and TypeScript build from the current checkout and record the actual command output. The previously recorded test totals have not been freshly verified as part of this documentation correction.

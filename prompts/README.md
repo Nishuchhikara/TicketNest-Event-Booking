@@ -1,17 +1,14 @@
 # AI assistance records
 
-This folder documents AI assistance used while learning and maintaining TicketNest.
+This folder currently contains documentation notes, not original AI chat exports.
 
 ## Files
 
-- [TicketNest assistance log](./ticketnest-assistance-log.md): a concise description of the assistance recorded for this project.
-- [TDD practice log](./tdd-practice-log.md): a template for recording future test-first work.
+- [TicketNest assistance log](./ticketnest-assistance-log.md): a concise record of the ChatGPT assistance that can be identified from the available project/repository work.
+- [TDD status](./tdd-practice-log.md): records the current evidence gap; it is not a historical TDD transcript.
 
-## Keeping this record accurate
+## Missing assessment evidence
 
-- Add only prompts or sessions that actually occurred.
-- Keep original conversation exports unchanged if an assignment specifically requests full transcripts.
-- Do not invent timestamps, prompts, test results, or commit history.
-- Do not include passwords, API keys, tokens, or other secrets.
+The original, complete AI conversation exports or public share links are not present in this repository. The summary files here must not be presented as verbatim transcripts. Add the actual unedited exports or share links for every AI tool used on the assessment if they are available.
 
-The notes here are not a complete export of the project's historical conversations.
+Do not invent prompts, timestamps, chat contents, test results, or commit history. Remove credentials, tokens, passwords, and other secrets before publishing any transcript.
