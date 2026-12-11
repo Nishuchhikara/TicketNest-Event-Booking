@@ -1,24 +1,41 @@
-PASS tests/events.test.ts
-PASS tests/bookings.test.ts
-PASS tests/auth.test.ts
---------------------|---------|----------|---------|---------|-------------------
-File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
---------------------|---------|----------|---------|---------|-------------------
-All files           |    96.2 |    84.21 |     100 |   97.77 |                   
- src                |   92.85 |       80 |     100 |   95.12 |                   
-  app.ts            |     100 |        0 |     100 |     100 | 12                
-  db.ts             |     100 |      100 |     100 |     100 |                   
-  errors.ts         |     100 |      100 |     100 |     100 |                   
-  middleware.ts     |   82.14 |       80 |     100 |   81.25 | 20-22             
-  validation.ts     |   91.42 |    83.33 |     100 |   96.15 | 38                
- src/services       |    99.2 |     87.8 |     100 |     100 |                   
-  authService.ts    |     100 |    88.88 |     100 |     100 | 26                
-  bookingService.ts |     100 |      100 |     100 |     100 |                   
-  eventService.ts   |   98.33 |       84 |     100 |     100 | 58-59,61,99       
---------------------|---------|----------|---------|---------|-------------------
+TICKETNEST BACKEND TEST REPORT
+Updated: 11 December 2026
 
-Test Suites: 3 passed, 3 total
-Tests:       37 passed, 37 total
-Snapshots:   0 total
-Time:        4.245 s, estimated 9 s
-Ran all test suites.
+CURRENT VERIFICATION ATTEMPT
+----------------------------
+Command: npm test
+Working directory: backend/
+Result: NOT RUN — command could not start.
+Observed output:
+  > event-ticket-backend@1.0.0 test
+  > jest --runInBand
+  sh: 1: jest: not found
+Exit code: 127
+
+Dependency installation retry:
+Command: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+Result: Timed out in the available execution window.
+Therefore the full Jest suite and coverage report could not be freshly generated. No new passing test count or coverage percentage is claimed.
+
+PREVIOUSLY RECORDED RESULT (HISTORICAL; NOT RE-VERIFIED)
+-------------------------------------------------------
+The previous version of this report recorded:
+  Test suites: 3 passed, 3 total
+  Tests:       37 passed, 37 total
+  Statements:  96.2%
+  Branches:    84.21%
+  Functions:   100%
+  Lines:       97.77%
+These figures are retained only as historical information from the earlier report. They are not the result of the latest verification attempt.
+
+FOCUSED SEAT-AVAILABILITY TDD
+-----------------------------
+A separate Red-Green-Refactor example was performed for the seat-availability rule and is documented in prompts/tdd-practice-log.md. Its recorded focused run passed 3 tests after implementation and refactoring. It does not replace the full Jest/Supertest suite.
+
+NEXT VERIFICATION
+-----------------
+From backend/, install dependencies successfully, then run:
+  npm test
+  npm run test:coverage
+
+Replace this report with the complete fresh command output and coverage table only after those commands actually complete successfully.
