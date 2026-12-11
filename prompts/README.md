@@ -1,14 +1,13 @@
-# AI assistance records
+# AI assistance and provenance records
 
-This folder currently contains documentation notes, not original AI chat exports.
+This folder currently contains post-hoc summaries/status notes, **not original AI chat exports**.
 
 ## Files
+- [Claude provenance note](./claude-provenance.md): records the project owner's clarification that Claude generated the original backend, backend tests, and frontend. It is not a Claude transcript.
+- [ChatGPT assistance log](./ticketnest-assistance-log.md): summarizes later ChatGPT assistance with repository review, documentation, Git/GitHub workflow, and evidence review. It is not a verbatim transcript.
+- [TDD evidence](./tdd-practice-log.md): documents the genuine later Red-Green-Refactor sequence for the seat-availability rule only.
 
-- [TicketNest assistance log](./ticketnest-assistance-log.md): a concise record of the ChatGPT assistance that can be identified from the available project/repository work.
-- [TDD status](./tdd-practice-log.md): records the current evidence gap; it is not a historical TDD transcript.
+## Missing original conversation evidence
+The complete original Claude conversation export or genuine public share URL has not been provided and is not present in this repository. Do not present any summary here as an original export. Add the unedited export or genuine share link when it becomes available.
 
-## Missing assessment evidence
-
-The original, complete AI conversation exports or public share links are not present in this repository. The summary files here must not be presented as verbatim transcripts. Add the actual unedited exports or share links for every AI tool used on the assessment if they are available.
-
-Do not invent prompts, timestamps, chat contents, test results, or commit history. Remove credentials, tokens, passwords, and other secrets before publishing any transcript.
+Do not invent prompts, timestamps, chat contents, share URLs, test results, or commit history. Remove credentials, tokens, passwords, and other secrets before publishing any transcript.
