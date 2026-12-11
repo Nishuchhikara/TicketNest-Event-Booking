@@ -2,6 +2,7 @@ import { DB } from '../db';
 import { HttpError } from '../errors';
 import { requireTickets } from '../validation';
 import { EventDto, toEvent } from './eventService';
+import { hasEnoughSeats } from '../bookingRules';
 
 export interface BookingDto {
   id: number; userId: number; eventId: number; tickets: number;
@@ -25,7 +26,7 @@ export class BookingService {
       if (!ev) throw new HttpError(404, 'Event not found');
       if (new Date(ev.date_time).getTime() <= Date.now())
         throw new HttpError(400, 'This event has already started or passed');
-      if (tickets > ev.seats_available)
+      if (!hasEnoughSeats(tickets, ev.seats_available))
         throw new HttpError(400, `Only ${ev.seats_available} seats available`);
       this.db.prepare('UPDATE events SET seats_available = seats_available - ? WHERE id = ?').run(tickets, eventId);
       const info = this.db.prepare(
