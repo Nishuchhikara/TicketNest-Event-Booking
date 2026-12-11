@@ -26,8 +26,9 @@ export class BookingService {
       if (!ev) throw new HttpError(404, 'Event not found');
       if (new Date(ev.date_time).getTime() <= Date.now())
         throw new HttpError(400, 'This event has already started or passed');
-      if (!hasEnoughSeats(tickets, ev.seats_available))
-        throw new HttpError(400, `Only ${ev.seats_available} seats available`);
+      const availableSeats = ev.seats_available;
+      if (!hasEnoughSeats(tickets, availableSeats))
+        throw new HttpError(400, `Only ${availableSeats} seats available`);
       this.db.prepare('UPDATE events SET seats_available = seats_available - ? WHERE id = ?').run(tickets, eventId);
       const info = this.db.prepare(
         'INSERT INTO bookings (user_id,event_id,tickets,total_price,booked_at,status) VALUES (?,?,?,?,?,?)'
