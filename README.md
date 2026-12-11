@@ -18,7 +18,7 @@ A full-stack event ticket booking platform built using **React, TypeScript, Node
 | Backend | Node.js, Express, TypeScript |
 | Database | SQLite, better-sqlite3 |
 | Authentication | JWT, bcryptjs |
-| Testing | Jest, Supertest |
+| Testing | Jest, Supertest, Node.js test runner |
 
 ## Project Structure
 
@@ -42,7 +42,7 @@ TicketNest-Event-Booking/
 ## Installation & Setup
 
 ### Prerequisites
-- Node.js (22 recommended)
+- Node.js 22.6+ (Node 22 recommended)
 - npm
 - Git
 
@@ -85,8 +85,6 @@ Open another terminal:
 cd frontend
 npm install
 ```
-
-Copy the example environment file:
 
 Windows PowerShell:
 ```powershell
@@ -134,30 +132,33 @@ Search filters include name, venue, category, date range, and price range.
 
 The backend uses Jest and Supertest.
 
-Run tests:
+Run the full backend suite:
 ```bash
 cd backend
 npm test
-```
-
-Run coverage:
-```bash
 npm run test:coverage
 ```
 
-**Verification status:** The repository previously contained a report claiming 37 passing tests and approximately 96% statement coverage. Those figures have not been independently rerun and verified during this documentation correction. Treat `TEST_REPORT.txt` as a previously recorded report, not a fresh test run. Run the commands above before relying on the results.
+Run the focused seat-rule TDD tests:
+```bash
+npm run test:rules
+```
+
+**Focused test result:** 3 seat-availability rule tests passed after the Green and Refactor commits. This focused test does not replace running the complete backend suite.
+
+**Full-suite verification status:** The repository previously contained a report claiming 37 passing tests and approximately 96% statement coverage. Those figures have not been independently rerun and verified during this work. Treat `TEST_REPORT.txt` as a previously recorded report, not a fresh test run.
 
 ## My AI Usage
 
-ChatGPT was used in the work recorded for this repository to help review and correct documentation, inspect repository requirements, and explain Git/GitHub workflow and submission evidence. This commit was prepared with ChatGPT assistance and is identified by its commit co-author trailer.
+ChatGPT was used in the work recorded for this repository to help review and correct documentation, inspect repository requirements, and explain Git/GitHub workflow and submission evidence. The documentation and TDD commits that used ChatGPT assistance include a co-author trailer.
 
 The original implementation's complete AI-tool provenance and original conversation exports are not available in the records currently present in this repository. This README does not guess which tool generated particular source files. If original records for another AI tool were used to create or test the application, add that tool and its unedited conversation export or share link here before submission.
 
-The files in `prompts/` are explicitly summaries/status notes, **not full chat exports**. They do not satisfy an assessment requirement for complete original AI conversation histories.
+The files in `prompts/` are explicitly summaries/status notes, **not full chat exports**. They do not satisfy a requirement for complete original AI conversation histories.
 
 ## TDD / Commit History
 
-The existing repository history does not demonstrate a genuine Red-Green-Refactor sequence. No historical TDD stages are claimed or reconstructed here. See [the TDD status record](./prompts/tdd-practice-log.md). A new test-first sequence can be recorded only as it is actually performed, with real failing and passing test output and corresponding commits.
+A genuine, newly performed Red-Green-Refactor example now exists for the seat-availability rule. See [the TDD evidence log](./prompts/tdd-practice-log.md) for the test commands, observed results, and commit links. This limited sequence does not establish that the original full application was developed test-first.
 
 ## Author
 
